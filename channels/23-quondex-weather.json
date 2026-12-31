@@ -1,0 +1,9 @@
+{
+  "number": 23,
+  "id": "quondex-weather",
+  "name": "Quondex Weather",
+  "tagline": "Local forecast, all day",
+  "color": "#2A4FB8",
+  "kind": "weather",
+  "blocks": []
+}

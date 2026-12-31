@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1925.86" height="1477.95" viewBox="0 0 1444.39 1108.46">
+  <rect x="30" y="30" width="1384" height="1048" rx="150" ry="150" fill="#0a84ff" stroke="#ffffff" stroke-width="44"/>
+  <g font-family="'Arial Narrow','Helvetica Neue',Arial,sans-serif" font-weight="900" fill="#ffffff" text-anchor="middle">
+    <text x="722" y="400" font-size="330" textLength="1150" lengthAdjust="spacingAndGlyphs">QUONDEX</text>
+    <text x="722" y="700" font-size="300" textLength="1180" lengthAdjust="spacingAndGlyphs">WEATHER</text>
+    <text x="722" y="960" font-size="230" textLength="720" lengthAdjust="spacingAndGlyphs">CHANNEL</text>
+  </g>
+</svg>

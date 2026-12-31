@@ -1,0 +1,4 @@
+weather-intro|And now, the weather.|It is outside.|You could just go look.
+weather-intro|Weather time.|The sky is doing something.|Details to follow.
+weather-intro|Here is your forecast.|I live underwater.|I do not care.
+weather-intro|The weather, apparently.|Bring a jacket. Or do not.|I am a squid.

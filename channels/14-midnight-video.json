@@ -1,0 +1,62 @@
+{
+  "number": 14,
+  "id": "midnight-video",
+  "name": "Midnight Video",
+  "tagline": "Be kind, rewind",
+  "color": "#39FF14",
+  "blocks": [
+    {
+      "name": "Weekend Feature",
+      "days": [
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "start": "19:00",
+      "end": "21:00",
+      "shows": [
+        {
+          "series": "Weekend Feature",
+          "movies": [
+            "The Thing",
+            "The Fly",
+            "An American Werewolf in London",
+            "Evil Dead II",
+            "The Lost Boys",
+            "The Exorcist",
+            "Videodrome",
+            "Hellraiser",
+            "28 Days Later",
+            "The Blob",
+            "Bram Stoker's Dracula",
+            "The Return of the Living Dead"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Midnight Video",
+      "start": "00:00",
+      "end": "00:00",
+      "shows": [
+        {
+          "series": "Midnight Video",
+          "movies": [
+            "An American Werewolf in London",
+            "Basket Case",
+            "The Blob",
+            "The Boxer's Omen",
+            "Dead & Buried",
+            "Evil Dead II",
+            "The Fly",
+            "From Beyond",
+            "Hellraiser",
+            "House (1977)",
+            "In the Mouth of Madness",
+            "The Lost Boys"
+          ]
+        }
+      ]
+    }
+  ]
+}

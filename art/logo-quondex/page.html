@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Imp;src:url(impact.ttf)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+#bg{position:absolute;inset:0;background:repeating-radial-gradient(ellipse 58% 62% at var(--cx) var(--cy),#e2493a 0 8.3%,#2a6a5c 8.3% 8.6%,#4aa0dc 8.6% 16.9%,#2a6a5c 16.9% 17.2%)}
+canvas{position:absolute;filter:drop-shadow(7px 0 0 #f1e6c8) drop-shadow(-7px 0 0 #f1e6c8) drop-shadow(0 7px 0 #f1e6c8) drop-shadow(0 -7px 0 #f1e6c8) drop-shadow(5px 5px 0 #f1e6c8) drop-shadow(-5px -5px 0 #f1e6c8) drop-shadow(5px -5px 0 #f1e6c8) drop-shadow(-5px 5px 0 #f1e6c8)}
+svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<div id="bg"></div><canvas id="c"></canvas>
+<svg id="s"><defs><filter id="w" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g id="g" filter="url(#w)"><text id="sh" font-family="Imp" fill="#f1e6c8"></text><text id="t" font-family="Imp" fill="#2b2622"></text><text id="sh2" font-family="Imp" fill="#f1e6c8"></text><text id="t2" font-family="Imp" fill="#2b2622"></text></g></svg>
+<script>
+const q=new URLSearchParams(location.search), L=q.get('l')||'side', W=innerWidth, H=innerHeight;
+const lay={side:{cx:'60%',cy:'50%',sq:[-0.03,0.17,0.66],tx:[0.445,0.58,0.29,-7,-9]},
+           centre:{cx:'50%',cy:'44%',sq:[0.215,0.02,0.70],tx:[0.5,0.83,0.22,-5,-8]},
+           icon:{cx:'60%',cy:'50%',sq:[-0.01,0.07,0.86],tx:[0.45,0.59,0.31,-7,-9]},
+           shelf:{cx:'56%',cy:'50%',sq:[0.17,0.06,0.88],tx:[0.445,0.60,0.36,-5,-9],len:0.40}}[L];
+bg.style.setProperty('--cx',lay.cx); bg.style.setProperty('--cy',lay.cy);
+const img=new Image(); img.onload=()=>{
+  const sw=1440, sh=img.height, c=document.getElementById('c'); c.width=sw; c.height=sh;
+  const x=c.getContext('2d'); x.drawImage(img,0,0,sw,sh,0,0,sw,sh);
+  const d=x.getImageData(0,0,sw,sh), p=d.data, r0=p[0], g0=p[1], b0=p[2];
+  const seen=new Uint8Array(sw*sh), st=[];
+  const ok=i=>{const k=i*4; return Math.abs(p[k]-r0)+Math.abs(p[k+1]-g0)+Math.abs(p[k+2]-b0)<70};
+  for(let i=0;i<sw;i++){st.push(i,(sh-1)*sw+i)} for(let j=0;j<sh;j++){st.push(j*sw,j*sw+sw-1)}
+  while(st.length){const i=st.pop(); if(seen[i]||!ok(i))continue; seen[i]=1; p[i*4+3]=0; const xx=i%sw;
+    if(xx>0)st.push(i-1); if(xx<sw-1)st.push(i+1); if(i>=sw)st.push(i-sw); if(i<sw*(sh-1))st.push(i+sw)}
+  x.putImageData(d,0,0);
+  const h=H*lay.sq[2]; c.style.height=h+'px'; c.style.left=W*lay.sq[0]+'px'; c.style.top=H*lay.sq[1]+'px';
+  const fs=H*lay.tx[2];
+  for(const [id,dx] of [['sh',7],['t',0]]){const t=document.getElementById(id); t.textContent='QUONDEX'; t.setAttribute('font-size',fs);
+    t.setAttribute('text-anchor', L=='centre'?'middle':'start'); t.setAttribute('x',W*lay.tx[0]+dx); t.setAttribute('y',H*lay.tx[1]+dx*0.6);
+    t.setAttribute('textLength', L=='centre'? W*0.66 : (lay.len? W*lay.len : W*(0.97-lay.tx[0]))); t.setAttribute('lengthAdjust','spacingAndGlyphs');
+    t.setAttribute('transform',`rotate(${lay.tx[3]} ${W*lay.tx[0]} ${H*lay.tx[1]}) skewX(${lay.tx[4]})`)}
+  const len = L=='centre'? W*0.66 : (lay.len? W*lay.len : W*(0.97-lay.tx[0]));
+  for(const [id,dx] of [['sh2',6],['t2',0]]){const t=document.getElementById(id); t.textContent='TV'; t.setAttribute('font-size',fs*0.62);
+    t.setAttribute('text-anchor','end'); t.setAttribute('x',(L=='centre'? W*lay.tx[0]+len/2 : W*lay.tx[0]+len)+dx); t.setAttribute('y',H*lay.tx[1]+fs*0.60+dx*0.6);
+    t.setAttribute('transform',`rotate(${lay.tx[3]} ${W*lay.tx[0]} ${H*lay.tx[1]}) skewX(${lay.tx[4]})`)}
+  document.title='ready'};
+img.src=window.SQ;
+</script>

@@ -1,0 +1,22 @@
+{
+  "number": 43,
+  "id": "sleepytime",
+  "name": "Sleepytime",
+  "tagline": "Ambient sounds for sleeping",
+  "color": "#1B2540",
+  "kind": "ambient",
+  "dim": 0.5,
+  "blocks": [],
+  "files": [
+    {
+      "file": "ambient/fire.mp4",
+      "title": "Fireplace and Rain",
+      "duration": 36036
+    },
+    {
+      "file": "ambient/jungle.mp4",
+      "title": "Jungle at Night",
+      "duration": 39055
+    }
+  ]
+}

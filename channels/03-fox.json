@@ -1,0 +1,33 @@
+{
+  "number": 3,
+  "id": "fox",
+  "name": "FOX",
+  "tagline": "The truth is out there",
+  "color": "#1F4FA3",
+  "blocks": [
+    {
+      "name": "Prime Time",
+      "start": "19:00",
+      "end": "23:00",
+      "shows": [
+        {
+          "series": "The X-Files"
+        }
+      ]
+    },
+    {
+      "name": "FOX",
+      "start": "00:00",
+      "end": "00:00",
+      "shows": [
+        {
+          "series": "The X-Files",
+          "weight": 2
+        },
+        {
+          "series": "King of the Hill"
+        }
+      ]
+    }
+  ]
+}

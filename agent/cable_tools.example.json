@@ -1,0 +1,9 @@
+{
+  "jellyfin": "http://tv-server.local:8096",
+  "jellyfin_key_file": "/srv/quondextv/jellyfin.apikey",
+  "cable_dir": "/srv/quondextv/cable",
+  "cable_commercials": "/srv/quondextv/commercials/commercials.full.json",
+  "cable_schedule": "/srv/quondextv/schedule/schedule.json",
+  "cable_viewing": "/srv/quondextv/viewing/watch.log",
+  "cable_jellyfin_user": "the-viewers-jellyfin-name"
+}

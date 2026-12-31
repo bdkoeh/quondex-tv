@@ -1,0 +1,43 @@
+name: QuondexTV
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    tvOS: "17.0"
+packages:
+  CableCore:
+    path: CableCore
+targets:
+  QuondexTV:
+    type: application
+    platform: tvOS
+    sources:
+      - path: App
+    dependencies:
+      - package: CableCore
+      - framework: Vendor/TVVLCKit.xcframework
+        embed: true
+      - sdk: libc++.tbd
+      - sdk: libxml2.tbd
+      - sdk: libz.tbd
+      - sdk: libbz2.tbd
+      - sdk: libiconv.tbd
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: QUONDEX TV
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arm64]
+        NSLocalNetworkUsageDescription: QUONDEX TV plays shows from the Jellyfin server on your home network.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.quondextv
+        DEVELOPMENT_TEAM: YOURTEAMID
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "3"
+        ENABLE_BITCODE: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"
